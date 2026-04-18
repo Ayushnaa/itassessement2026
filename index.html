@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyuGadgets - Home</title>
+    
+    <style>
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #1d1d1f;
+            overflow-x: hidden;
+        }
+
+        /* --- Navigation --- */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            padding: 12px 0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid #f2f2f2;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            width: 95%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .logo-area:hover .brand-name {
+            color: #0071e3;
+        }
+
+        .logo-img {
+            height: 32px;
+            width: auto;
+            border-radius: 4px;
+            display: block;
+        }
+
+        .brand-name { color: #1d1d1f; text-decoration: none; transition: color 0.3s; }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1d1d1f;
+            font-size: 0.8rem;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover { 
+            opacity: 1; 
+            color: #0071e3; 
+        }
+
+        .search-container input {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid #d2d2d7;
+            background-color: #f5f5f7;
+            width: 160px;
+            outline: none;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-container input:focus {
+            width: 220px;
+            background-color: #ffffff;
+            border-color: #0071e3;
+            box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+        }
+
+        /* --- Product Sections --- */
+        .product-section {
+            text-align: center;
+            padding-top: 60px;
+            width: 100%;
+            margin-bottom: 12px; 
+            background-color: #ffffff;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .product-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+        }
+
+        .hero-subtitle {
+            font-size: 28px;
+            font-weight: 400;
+            margin-top: 6px;
+            margin-bottom: 25px;
+        }
+
+        /* --- Buttons --- */
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 11px 23px;
+            border-radius: 25px;
+            font-size: 17px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 400;
+        }
+
+        .btn-blue { background-color: #0071e3; color: white; border: none; }
+        .btn-blue:hover { background-color: #005bb5; transform: scale(1.05); }
+
+        .btn-outline { background: transparent; color: #0071e3; border: 1px solid #0071e3; }
+        .btn-outline:hover { 
+            background-color: #0071e3; 
+            color: white; 
+            transform: scale(1.05); 
+        }
+
+        .image-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            overflow: hidden;
+            background-color: #f5f5f7; 
+        }
+
+        .product-img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .image-container:hover .product-img {
+            transform: scale(1.02);
+        }
+
+        /* --- Footer Styles --- */
+        .footer-container {
+            background-color: #f5f5f7;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            width: 100%;
+            font-size: 12px;
+            color: #6e6e73;
+            line-height: 1.6;
+        }
+
+        .fine-print {
+            border-bottom: 1px solid #d2d2d7;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            padding-bottom: 40px;
+        }
+
+        .footer-column h4 { color: #1d1d1f; margin-bottom: 10px; font-size: 12px; }
+        .footer-column ul { list-style: none; }
+        .footer-column ul li { 
+            margin-bottom: 8px; 
+            cursor: pointer; 
+            transition: color 0.3s ease;
+        }
+        .footer-column ul li:hover { color: #0071e3; }
+
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid #d2d2d7;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="mainNav">
+        <div class="nav-content">
+            <div class="logo-area">
+                <img src="A logo.jpg" alt="AyuGadgets Logo" class="logo-img"> 
+                <a href="index.html" class="brand-name">AyuGadgets.</a>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="store.html">Store</a></li> 
+                <li><a href="iphone.html">iPhone</a></li>
+                <li><a href="MacBook.html">MacBook</a></li>
+                <li><a href="watch.html">Watch</a></li>
+            </ul>
+
+            <div class="search-container">
+                <input type="text" placeholder="Search" id="searchInput">
+            </div>
+        </div>
+    </nav>
+
+    <section class="product-section" id="iphone">
+        <h1 class="hero-title" style="font-size: 80px;">iPhone</h1>
+        <p class="hero-subtitle" style="font-size: 40px;">Meet the latest lineup</p>
+        <div class="cta-group">
+            <a href="iphone.html" class="btn btn-blue">Learn More</a>
+            <a href="iphone.html" class="btn btn-outline">Shop iPhone</a>
+        </div>
+        <div class="image-container">
+            <img src="iphone image linedup.png.webp" alt="iPhone Lineup" class="product-img">
+        </div>
+    </section>
+
+    <section class="product-section" id="watch">
+        <h1 class="hero-title">WATCH SERIES 11</h1>
+        <p class="hero-subtitle">The ultimate way to watch your health</p>
+        <div class="cta-group">
+            <a href="watch.html" class="btn btn-blue">Learn More</a>
+            <a href="watch.html" class="btn btn-outline">Buy</a>
+        </div>
+        <div class="image-container">
+            <img src="watch.png" alt="Apple Watch" class="product-img">
+        </div>
+    </section>
+
+    <section class="product-section" id="macbook">
+        <h1 class="hero-title">MacBook Pro</h1>
+        <p class="hero-subtitle">Mind-blowing. Head-turning.</p>
+        <div class="cta-group">
+            <a href="MacBook.html" class="btn btn-blue">Learn More</a>
+            <a href="MacBook.html" class="btn btn-outline">Buy</a>
+        </div>
+        <div class="image-container">
+            <img src="macbook.png" alt="MacBook Pro" class="product-img">
+        </div>
+    </section>
+
+    <footer class="footer-container">
+        <div class="footer-content">
+            <div class="fine-print">
+                <ol>
+                    <li>Terms apply for recycling and trade-ins.</li>
+                    <li>Feature and service availability varies by country.</li>
+                    <li>Trade-in values vary based on device condition.</li>
+                    <li>Subscription required for services.</li>
+                </ol>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Shop and Learn</h4>
+                    <ul>
+                        <li>Store</li>
+                        <li>Mac</li>
+                        <li>iPad</li>
+                        <li>iPhone</li>
+                        <li>Watch</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Account</h4>
+                    <ul>
+                        <li>Manage Your ID</li>
+                        <li>AyuGadgets Store Account</li>
+                        <li>iCloud.com</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>AyuGadgets Values</h4>
+                    <ul>
+                        <li>Accessibility</li>
+                        <li>Education</li>
+                        <li>Environment</li>
+                        <li>Privacy</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                Copyright © 2026 AyuGadgets Inc. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.product-section').forEach(section => observer.observe(section));
+
+        // Smooth Scrolling logic updated to only handle internal anchor jumps if necessary
+        document.querySelectorAll('.nav-links a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if(href.startsWith('#') && href.length > 1) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

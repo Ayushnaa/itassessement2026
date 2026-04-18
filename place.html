@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyuGadgets - Find a Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #1d1d1f;
+        }
+
+        /* --- Global Navigation --- */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            padding: 12px 0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid #f2f2f2;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            width: 95%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 32px;
+            width: auto;
+            border-radius: 4px;
+        }
+
+        .brand-name { 
+            color: #1d1d1f; 
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: color 0.3s; 
+        }
+
+        .logo-area:hover .brand-name { color: #0071e3; }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1d1d1f;
+            font-size: 0.8rem;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover { 
+            opacity: 1; 
+            color: #0071e3; 
+        }
+
+        .search-container input {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid #d2d2d7;
+            background-color: #f5f5f7;
+            width: 160px;
+            outline: none;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-container input:focus {
+            width: 200px;
+            border-color: #0071e3;
+        }
+
+        /* --- Attractive Middle Section --- */
+        .main-container {
+            padding: 80px 20px;
+            background: radial-gradient(circle at top, #fbfbfd 0%, #ffffff 100%);
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .headline {
+            font-size: 48px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 60px;
+            letter-spacing: -0.015em;
+            max-width: 700px;
+        }
+
+        .store-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .store-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid #f2f2f2;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: default;
+        }
+
+        .store-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+            border-color: #0071e3;
+        }
+
+        .store-logo {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            margin-bottom: 24px;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.05));
+        }
+
+        .store-name {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1d1d1f;
+        }
+
+        .store-detail {
+            font-size: 17px;
+            color: #6e6e73;
+            margin: 4px 0;
+        }
+
+        .store-detail b {
+            color: #1d1d1f;
+            font-weight: 500;
+        }
+
+        .call-action {
+            margin-top: 25px;
+            display: inline-block;
+            background: #0071e3;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 22px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .call-action:hover {
+            background: #0077ed;
+        }
+
+        /* --- Global Footer --- */
+        .footer-container {
+            background-color: #f5f5f7;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            width: 100%;
+            font-size: 12px;
+            color: #6e6e73;
+            line-height: 1.6;
+        }
+
+        .fine-print {
+            border-bottom: 1px solid #d2d2d7;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            padding-bottom: 40px;
+        }
+
+        .footer-column h4 { color: #1d1d1f; margin-bottom: 10px; }
+        .footer-column ul { list-style: none; }
+        .footer-column ul li { 
+            margin-bottom: 8px; 
+            cursor: pointer; 
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li:hover { color: #0071e3; }
+
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid #d2d2d7;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="logo-area">
+                <img src="A logo.jpg" alt="Logo" class="logo-img"> 
+                <span class="brand-name">AyuGadgets.</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Store</a></li>
+                <li><a href="iphone.html">iPhone</a></li>
+                <li><a href="macbook.html">MacBook</a></li>
+                <li><a href="watch.html">Watch</a></li>
+            </ul>
+
+            <div class="search-container">
+                <input type="text" placeholder="Search">
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <h1 class="headline">Please contact the physical stores available near you</h1>
+
+        <div class="store-wrapper">
+            <div class="store-card">
+                <img src="oliz.png" alt="Oliz Store" class="store-logo">
+                <h2 class="store-name">Oliz Store</h2>
+                <p class="store-detail"><b>Contact:</b> 9700000007</p>
+                <p class="store-detail"><b>Location:</b> Rising Mall</p>
+                <a href="tel:9700000007" class="call-action">Call Store</a>
+            </div>
+
+            <div class="store-card">
+                <img src="Evo.png" alt="Evo Store" class="store-logo">
+                <h2 class="store-name">Evo Store</h2>
+                <p class="store-detail"><b>Contact:</b> 9800000006</p>
+                <p class="store-detail"><b>Location:</b> Durbarmarg</p>
+                <a href="tel:9800000006" class="call-action">Call Store</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-container">
+        <div class="footer-content">
+            <div class="fine-print">
+                <ol>
+                    <li>Terms apply for recycling and trade-ins.</li>
+                    <li>Feature and service availability varies by country.</li>
+                    <li>Trade-in values vary based on device condition.</li>
+                    <li>Subscription required for services.</li>
+                </ol>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Shop and Learn</h4>
+                    <ul>
+                        <li>Store</li>
+                        <li>Mac</li>
+                        <li>iPad</li>
+                        <li>iPhone</li>
+                        <li>Watch</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Account</h4>
+                    <ul>
+                        <li>Manage Your ID</li>
+                        <li>AyuGadgets Store Account</li>
+                        <li>iCloud.com</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>AyuGadgets Values</h4>
+                    <ul>
+                        <li>Accessibility</li>
+                        <li>Education</li>
+                        <li>Environment</li>
+                        <li>Privacy</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                Copyright © 2026 AyuGadgets Inc. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
